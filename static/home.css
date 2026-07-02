@@ -1,0 +1,460 @@
+/* --- THEME COLORS --- */
+/* Accent: #e0ac59 (Earthy Gold/Brown) */
+
+body {
+    margin: 0;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white; 
+    line-height: 1.6;
+    text-align: center;
+    
+    /* WILDLIFE BACKGROUND */
+    background: url('https://wallpaperaccess.com/full/5481171.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* --- Translucent Overlay for Readability --- */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.45); 
+    z-index: -1;
+}
+
+/* Header */
+header {
+    background: rgba(0, 0, 0, 0.4); 
+    color: white;
+    padding: 1.5rem; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    position: relative; 
+}
+
+/* NEW: Three-Dot Menu Styling */
+.user-menu {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    z-index: 100;
+}
+.menu-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    height: 30px;
+    width: 30px;
+    transition: background 0.2s;
+}
+.menu-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+}
+.dot {
+    display: block;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+    margin: 1px 0;
+}
+
+/* Dropdown Content */
+.menu-dropdown {
+    display: none; 
+    position: absolute;
+    right: 0;
+    top: 50px;
+    background: rgba(0, 0, 0, 0.8);
+    min-width: 200px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.6);
+    z-index: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.menu-dropdown.show {
+    display: block;
+}
+
+.menu-dropdown a {
+    color: white;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+    transition: background 0.3s;
+    font-weight: 500;
+}
+.menu-dropdown a:hover {
+    background: rgba(224, 172, 89, 0.9);
+    color: #333;
+}
+.menu-separator {
+    border: 0;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.2);
+    margin: 5px 0;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+    letter-spacing: 1px;
+}
+nav {
+    margin-top: 0.8rem;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 1.5rem;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+nav a.active, nav a:hover {
+    background: rgba(224, 172, 89, 0.8);
+    color: #333;
+}
+
+/* Main Content Area */
+.home-main {
+    max-width: 1200px; 
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* --- UX: STICKY TABS --- */
+.tab-nav {
+    position: sticky; /* Sticky element */
+    top: 0; /* Sticks to the top of the viewport */
+    z-index: 50; /* Above regular content, below header */
+    
+    display: flex;
+    justify-content: center;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.4); 
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    background: rgba(0, 0, 0, 0.85); /* Solidifying background for sticky effect */
+    border-radius: 0 0 10px 10px;
+}
+
+.tab-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    padding: 15px 25px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    transition: all 0.3s;
+    border-radius: 10px 10px 0 0;
+    margin-right: 5px;
+    margin-bottom: -2px; 
+    letter-spacing: 0.5px;
+}
+
+.tab-btn:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.tab-btn.active {
+    background: #e0ac59; 
+    color: #333;
+    box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Tab Content Styling */
+.tab-content {
+    display: none;
+    background: rgba(0, 0, 0, 0.6); 
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    padding: 40px; 
+    text-align: left;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5); 
+    color: white; 
+}
+
+/* Section/List Styles */
+.intro h2, .system-core h2, .features h2, .threat-table-section h2, .login-section h2, .author-details h2 {
+    color: #e0ac59;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 10px;
+    margin-top: 0;
+    text-align: center;
+}
+
+/* --- DYNAMIC ACCENT GLOW (TECH CARDS) --- */
+
+@keyframes pulse-glow {
+    0% { box-shadow: 0 0 5px rgba(224, 172, 89, 0.5); }
+    50% { box-shadow: 0 0 15px rgba(224, 172, 89, 0.8), 0 0 5px rgba(0, 0, 0, 0.5); }
+    100% { box-shadow: 0 0 5px rgba(224, 172, 89, 0.5); }
+}
+
+.tech-card {
+    background: rgba(255, 255, 255, 0.1); 
+    padding: 25px;
+    border-radius: 12px;
+    border-top: 4px solid #e0ac59; 
+    transition: all 0.3s;
+    
+    /* Apply base glow on hover/focus */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.tech-card:hover {
+    transform: translateY(-5px);
+    /* Apply dynamic glow on hover */
+    animation: pulse-glow 2s infinite ease-in-out;
+}
+.tech-card h3 {
+    color: white;
+    font-size: 1.2rem;
+    margin-top: 0;
+}
+
+
+/* --- KEY STATISTIC CARDS (NEW) --- */
+.key-stats-section h2 {
+    margin-bottom: 25px;
+}
+.stat-card h3 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #00ff80; /* Highlighted success color */
+}
+.stat-card p {
+    font-size: 1rem;
+    margin-top: -10px;
+    color: #ffffff;
+}
+.stat-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+.stat-bar::after {
+    content: '';
+    display: block;
+    height: 100%;
+    width: var(--stat-width, 0); /* Uses width passed from HTML */
+    background: #00ff80;
+    transition: width 2s ease-out; /* Simple animation effect */
+}
+
+/* Authors Tab specific styling */
+.author-details {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+.author-details .author-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+@media (max-width: 900px) {
+    .author-details .author-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.author-card {
+    background: rgba(255, 255, 255, 0.1); 
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border-left: 4px solid #e0ac59;
+}
+.author-card h3 {
+    color: white;
+    margin-top: 0;
+}
+.author-card .contact-detail {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #8bc34a; 
+}
+
+/* Features Grid */
+.feature-list-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 20px;
+}
+@media (max-width: 900px) {
+    .feature-list-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.feature-card {
+    background: rgba(255, 255, 255, 0.1); 
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.feature-card h4 {
+    color: white;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.3);
+    padding-bottom: 5px;
+}
+.feature-card ul {
+    padding-left: 20px;
+}
+.feature-card li {
+    background: transparent;
+    margin: 5px 0;
+    padding: 5px;
+    border-left: none;
+    list-style-type: '🌿'; 
+    color: white;
+}
+
+/* CTA Button */
+.btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: #e0ac59; 
+    color: #333;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.3s;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+.cta-btn {
+    margin: 20px auto 0;
+    display: block;
+    width: fit-content;
+    font-size: 1.1rem;
+}
+.btn:hover {
+    background: #c99849;
+    transform: translateY(-2px);
+}
+
+/* Login Form Styling */
+.login-form input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.1); 
+    color: white;
+}
+.login-form input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+.login-submit {
+    width: 100%;
+    margin-top: 15px;
+}
+.login-section {
+    max-width: 450px;
+    margin: 0 auto;
+    text-align: center;
+}
+.link {
+    color: #e0ac59;
+    text-decoration: none;
+    font-weight: bold;
+}
+.link:hover {
+    text-decoration: underline;
+}
+
+/* Threat Table Styling */
+.threat-level-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    background: rgba(255, 255, 255, 0.1); 
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+.threat-level-table th, .threat-level-table td {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 15px;
+    text-align: left;
+    color: white;
+}
+.threat-level-table th {
+    background: rgba(0, 0, 0, 0.3); 
+    color: white;
+    font-weight: 700;
+}
+.threat-level-table tr:nth-child(even) {
+    background-color: rgba(0, 0, 0, 0.1); 
+}
+.threat-level-table td:nth-child(2) {
+    font-weight: bold;
+}
+.high-threat { color: #ff6666; background: rgba(255, 0, 0, 0.2); } 
+.medium-threat { color: #ffeb3b; background: rgba(255, 165, 0, 0.2); } 
+.safe-threat { color: #8bc34a; background: rgba(0, 128, 0, 0.2); } 
+
+
+/* Helpline Link Styling */
+.helpline-box {
+    text-align: center;
+    margin-top: 40px;
+    padding: 30px;
+    border: 3px solid #e74c3c;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1); 
+}
+.helpline-box h3 {
+    color: #ff6666;
+    margin-top: 0;
+}
+.btn-help {
+    background: #e74c3c;
+    color: white;
+}
+.btn-help:hover {
+    background: #c0392b;
+}
+
+/* Footer (Creative Mission Statement) */
+footer {
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+    padding: 1rem;
+    margin-top: 3rem;
+    position: relative;
+}
+.mission-statement {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    font-style: italic;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    text-align: center;
+}

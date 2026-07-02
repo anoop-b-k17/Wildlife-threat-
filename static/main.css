@@ -1,0 +1,323 @@
+/* General Body */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, sans-serif;
+    color: #e0f7fa; /* Light text color for contrast */
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    
+    /* NEW: Wildlife Background Image */
+    background: url('https://wallpaperaccess.com/full/963383.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* --- Dark Overlay for Readability --- */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Subtle dark overlay to ensure white text is readable */
+    background-color: rgba(0, 0, 0, 0.4); 
+    z-index: -1;
+}
+
+/* Header */
+header {
+    /* Highly transparent header */
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    flex-shrink: 0;
+    color: #00ff80; /* Bright accent color */
+    border-bottom: 2px solid rgba(0, 255, 128, 0.5);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Main Detection Area */
+#detection-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 30px 20px;
+    gap: 25px; 
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Display Blocks Styling: Highly Transparent Glassmorphism Effect */
+.display-block {
+    /* Main transparent container color */
+    background: rgba(44, 83, 100, 0.1); 
+    backdrop-filter: blur(5px); /* Reduced blur for clarity */
+    border: 1px solid rgba(255, 255, 255, 0.15); 
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    width: 100%;
+    box-sizing: border-box;
+    transition: transform 0.3s ease;
+}
+
+.display-block:hover {
+    transform: translateY(-3px);
+}
+
+/* Camera Block within its wrapper */
+#camera-and-controls-block {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#camera-block {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 500px; 
+    position: relative; 
+}
+
+#video {
+    width: 100%;
+    max-width: 1000px; 
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0px 0px 30px rgba(0, 255, 128, 0.5);
+    background: rgba(0, 0, 0, 0.6); /* Semi-transparent black for the video itself */
+    display: block;
+    object-fit: contain; 
+}
+
+canvas {
+    position: absolute; 
+    pointer-events: none;
+    left: auto;
+    top: auto;
+    transform: none; 
+}
+
+/* -------------------- ENHANCED CONTROLS GRID -------------------- */
+.controls-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding-top: 10px;
+}
+
+@media (max-width: 900px) {
+    .controls-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 550px) {
+    .controls-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.btn, .control-select {
+    background: #1abc9c;
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    width: 100%; 
+    box-sizing: border-box;
+}
+
+.btn:hover {
+    background: #16a085;
+    transform: scale(1.02);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6);
+}
+
+.btn-alert { background: #e74c3c; } 
+.btn-record { background: #f39c12; }
+.btn-record.is-recording { background: #c0392b; animation: pulse 1s infinite; }
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 0, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
+}
+
+.control-slider-group {
+    background: rgba(0, 0, 0, 0.4); /* Dark background for slider area */
+    padding: 10px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    grid-column: span 1;
+}
+.control-slider-group label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #e0f7fa;
+}
+.control-slider-group input[type="range"] {
+    width: 80%;
+}
+#sensitivity-value {
+    font-size: 0.9em;
+    color: #00ff80;
+    margin-top: 5px;
+}
+
+/* -------------------- INFO BLOCK (5 ITEMS) -------------------- */
+#info-block {
+    display: grid;
+    gap: 15px;
+    text-align: center;
+    grid-template-columns: repeat(5, 1fr);
+}
+
+@media (max-width: 1200px) { 
+    #info-block {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 600px) {
+    #info-block {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Shared styling for all info tiles (High visibility backgrounds) */
+#detection-label, #fps-counter, #animal-count, #buzzer-status, #system-health {
+    font-size: 1.2rem;
+    font-weight: bold;
+    background: rgba(0, 0, 0, 0.6); /* Slightly darker background for text readability */
+    padding: 12px 10px;
+    border-radius: 10px;
+}
+
+/* Detection Label */
+#detection-label {
+    color: #ffe082;
+    border-left: 5px solid #00ff80;
+}
+
+/* FPS Counter */
+#fps-counter {
+    color: #ff5722;
+    border-left: 5px solid #ff5722;
+}
+
+/* Animal Count Style */
+#animal-count {
+    color: #4ac6ff;
+    border-left: 5px solid #4ac6ff;
+}
+
+/* System Health Status */
+#system-health {
+    color: #e0f7fa;
+    border-left: 5px solid #e0f7fa;
+}
+
+.health-ok {
+    background-color: rgba(0, 150, 0, 0.8);
+}
+.health-warning {
+    background-color: rgba(255, 165, 0, 0.9);
+}
+.health-critical {
+    background-color: rgba(255, 0, 0, 1);
+}
+
+/* Buzzer Status */
+.status-safe {
+    background-color: rgba(0, 128, 0, 0.7);
+}
+
+.status-medium {
+    background-color: rgba(255, 165, 0, 0.8);
+}
+
+.status-high {
+    background-color: rgba(255, 0, 0, 0.9);
+    animation: alertGlow 1.5s infinite alternate;
+}
+@keyframes alertGlow {
+    from { box-shadow: 0 0 5px rgba(255, 0, 0, 0.5); }
+    to { box-shadow: 0 0 20px rgba(255, 0, 0, 1); }
+}
+
+
+/* -------------------- HISTORY LOG BLOCK -------------------- */
+#history-block {
+    text-align: left;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+#history-block h3 {
+    margin-top: 0;
+    color: #00ff80;
+    border-bottom: 1px solid rgba(0, 255, 128, 0.3);
+    padding-bottom: 5px;
+}
+
+#threat-history-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.95rem;
+    background: rgba(0, 0, 0, 0.4); /* Transparent background for list */
+    padding: 10px;
+    border-radius: 5px;
+}
+
+#threat-history-list li {
+    padding: 5px 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Styling for log entries based on threat level */
+.threat-high { color: #ff0000; font-weight: bold; }
+.threat-medium { color: #ffa500; }
+.threat-safe { color: #00ff80; }
+
+/* Wildlife Alert (Kept for completeness) */
+/* ... (lines 1-196) ... */
+
+/* Wildlife Alert (Kept for completeness) */
+#alert-box {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: rgba(231, 76, 60, 0.95);
+    color: white;
+    padding: 18px 25px;
+    border-radius: 15px;
+    /* CHANGE: Ensure it is initially hidden */
+    display: none; 
+    box-shadow: 0px 4px 20px rgba(231, 76, 60, 0.8);
+    font-weight: bold;
+    font-size: 1.2rem;
+    z-index: 1000;
+}

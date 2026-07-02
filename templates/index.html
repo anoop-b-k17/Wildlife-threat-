@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Live Wildlife Detection</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.20/lodash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/async/3.2.0/async.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/inferencejs"></script>
+
+    <link rel="stylesheet" href="../static/main.css">
+</head>
+
+<body class="loading">
+    <header>🐾 Live Wildlife Detection System</header>
+
+    <main id="detection-main">
+        
+        <div id="camera-and-controls-block" class="display-block">
+            
+            <div id="camera-block">
+                <video id="video" autoplay muted playsinline></video>
+            </div>
+
+            <div class="controls-grid">
+                <button class="btn" onclick="window.history.back()">⬅️ Previous Page</button>
+                <button class="btn" id="camera-toggle-btn" onclick="toggleCamera()">🎥 Turn Camera Off</button>
+                <button class="btn" onclick="captureFrame()">📸 Take Screenshot</button>
+
+                <button class="btn btn-alert" id="buzzer-mute-btn" onclick="toggleBuzzerMute()">🔇 Mute Buzzer</button>
+                
+                <button class="btn btn-record" id="record-btn" onclick="toggleRecording()">⏺️ Start Recording</button>
+                
+                <select id="feed-selector" class="control-select" onchange="switchVideoFeed(this.value)">
+                    <option value="feed1">Feed 1 (Field View)</option>
+                    <option value="feed2">Feed 2 (Gate View)</option>
+                </select>
+                
+                <div class="control-slider-group">
+                    <label for="threat-sensitivity">Threat Sensitivity: </label>
+                    <input type="range" id="threat-sensitivity" min="1" max="10" value="5" onchange="adjustThreatLevel(this.value)">
+                    <span id="sensitivity-value">Medium (5)</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="info-block" class="display-block">
+            
+            <div id="detection-label">Detecting...</div>
+            
+            <div id="fps-counter">FPS: 0</div>
+
+            <div id="animal-count">Total Animals: 0</div>
+            
+            <div id="buzzer-status" class="status-safe">Buzzer Status: Safe/OFF</div>
+
+            <div id="system-health" class="health-ok">System Health: OK</div>
+
+        </div>
+        
+        <div id="history-block" class="display-block">
+            <h3>Threat History Log (Last 10 Events)</h3>
+            <ul id="threat-history-list">
+                <li>System started.</li>
+            </ul>
+        </div>
+    </main>
+
+    <div id="alert-box">⚠️ Wildlife Detected!</div>
+
+    <script src="../static/main.js"></script>
+</body>
+
+</html>
